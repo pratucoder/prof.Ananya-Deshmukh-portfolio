@@ -1,0 +1,176 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Multi-color executive academic surfaces (sapphire mist, champagne parchment, sage) */
+  --canvas: #edf2f7;
+  --canvas-gradient: linear-gradient(
+    140deg,
+    #e6eef7 0%,
+    #f3ede3 46%,
+    #e3efea 100%
+  );
+  --surface: #f8f5ef;
+  --surface-subtle: #e4ebf3;
+  --band-champagne: linear-gradient(180deg, #f4ece0 0%, #ede6da 100%);
+  --band-sage: linear-gradient(135deg, #dfece7 0%, #e7eef4 100%);
+  --border-hairline: #c9d2dc;
+  --ink-primary: #162336;
+  --ink-secondary: #394a61;
+  --ink-muted: #526279;
+
+  /* Harmonious executive multi-color accents */
+  --accent: #1d3c63;
+  --accent-hover: #142b47;
+  --accent-ink: #f7f4ee;
+  --accent-soft: #dce6f2;
+  --secondary: #7b2841;
+  --teal: #1d5d5a;
+  --brass: #8d6319;
+  --brass-soft: #f2e8d4;
+  --banner-gradient: linear-gradient(
+    125deg,
+    #152f50 0%,
+    #1d4f54 50%,
+    #632139 100%
+  );
+  --banner-ink: #f8f3eb;
+  --footer-gradient: linear-gradient(180deg, #e2e9f2 0%, #eae3d8 100%);
+}
+
+.dark {
+  /* Rich midnight sapphire, deep teal & imperial plum (never flat black) */
+  --canvas: #101b2a;
+  --canvas-gradient: linear-gradient(
+    145deg,
+    #0f1d30 0%,
+    #13262d 48%,
+    #241628 100%
+  );
+  --surface: #18273a;
+  --surface-subtle: #1e3147;
+  --band-champagne: linear-gradient(180deg, #211c26 0%, #1a2433 100%);
+  --band-sage: linear-gradient(135deg, #13292d 0%, #19263a 100%);
+  --border-hairline: #2f435c;
+  --ink-primary: #f2efe9;
+  --ink-secondary: #bdcbdc;
+  --ink-muted: #93a7be;
+
+  --accent: #8ab7ec;
+  --accent-hover: #aacbf2;
+  --accent-ink: #0f1b2b;
+  --accent-soft: #1d324d;
+  --secondary: #e28fa7;
+  --teal: #6fd0c4;
+  --brass: #e0b972;
+  --brass-soft: #2e2618;
+  --banner-gradient: linear-gradient(
+    125deg,
+    #1a3961 0%,
+    #1c5256 50%,
+    #522038 100%
+  );
+  --banner-ink: #f7f1e7;
+  --footer-gradient: linear-gradient(180deg, #132234 0%, #1c1926 100%);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink-primary);
+}
+
+body {
+  background: var(--canvas-gradient);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  transition: color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+.dark body {
+  letter-spacing: 0.006em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-data {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.bg-band-champagne {
+  background: var(--band-champagne);
+}
+
+.bg-band-sage {
+  background: var(--band-sage);
+}
+
+.bg-banner-executive {
+  background: var(--banner-gradient);
+}
+
+.bg-footer-executive {
+  background: var(--footer-gradient);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-enter {
+  animation: drawer-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-page-enter,
+  .animate-drawer-enter {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
